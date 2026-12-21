@@ -101,4 +101,6 @@ src/
       └─ JournalDrawer.tsx      # 單據歷程與變更日記簿
 ```
 
+> 分享版：`npm run build:share` 會把 JS/CSS 內嵌成單一 `dist-share/index.html`，可在沙盒網頁中執行（不使用 `window.confirm` 與原生表單送出）。
+
 > 原型說明：資料只存在瀏覽器的 localStorage，沒有後端。要接 API 時，把 `erpStore.ts` 裡的 action 換成 API 呼叫即可，畫面元件不用改。

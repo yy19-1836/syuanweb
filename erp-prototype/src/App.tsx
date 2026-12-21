@@ -3,6 +3,7 @@ import { DocumentEditor } from '@/components/documents/DocumentEditor'
 import { DocumentList } from '@/components/documents/DocumentList'
 import { JournalDrawer } from '@/components/documents/JournalDrawer'
 import { Toaster } from '@/components/ui/toaster'
+import { ConfirmHost } from '@/components/ui/confirm'
 import { useUiStore } from '@/store/erpStore'
 
 export default function App() {
@@ -14,6 +15,7 @@ export default function App() {
       {view.mode === 'list' ? <DocumentList type={activeType} /> : <DocumentEditor target={view} />}
       <JournalDrawer />
       <Toaster />
+      <ConfirmHost />
     </AppShell>
   )
 }

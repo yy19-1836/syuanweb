@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react'
-import { Building2, FileText, RotateCcw, ShoppingCart, UserRound } from 'lucide-react'
+import { FileStack, FileText, RotateCcw, ShoppingCart, UserRound } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { NativeSelect } from '@/components/ui/select'
 import { toast } from '@/components/ui/toaster'
+import { confirmAsync } from '@/components/ui/confirm'
 import { DOC_META, MODULES } from '@/config/documentTypes'
 import { USERS } from '@/data/mock'
 import { cn } from '@/lib/utils'
 import { useErpStore, useUiStore } from '@/store/erpStore'
-import { TowardLogo } from './TowardLogo'
 
 export function AppShell({ children }: { children: ReactNode }) {
   return (
@@ -29,15 +29,17 @@ function TopBar() {
 
   return (
     <header className="relative flex h-12 shrink-0 items-center gap-4 bg-toward-navy px-4 text-white">
-      <TowardLogo />
+      <span className="flex size-8 items-center justify-center rounded bg-toward-blue">
+        <FileStack className="size-4.5 text-white" />
+      </span>
       <div className="leading-tight">
-        <p className="text-[14px] font-semibold tracking-wide">拓緯 ERP・單據管理作業</p>
-        <p className="text-[10px] text-white/60">Toward Technologies · Master-Detail Document Center</p>
+        <p className="text-[14px] font-semibold tracking-wide">ERP 單據管理作業・原型</p>
+        <p className="text-[10px] text-white/60">Master-Detail Document Center · 採用拓緯品牌色</p>
       </div>
+      <span className="hidden rounded border border-toward-cyan/60 bg-toward-cyan/15 px-2 py-0.5 text-[11px] text-toward-cyan sm:inline">
+        提案 Demo · 為拓緯科技設計 · 非官方系統 · 範例資料
+      </span>
       <div className="ml-auto flex items-center gap-3">
-        <span className="hidden items-center gap-1 text-[11px] text-white/70 md:flex">
-          <Building2 className="size-3.5" /> 拓緯實業（台灣）
-        </span>
         <label className="flex items-center gap-1.5 text-[12px]">
           <UserRound className="size-4 text-toward-cyan" />
           <NativeSelect
@@ -55,8 +57,8 @@ function TopBar() {
           size="sm"
           variant="ghost"
           className="text-white/80 hover:bg-white/10 hover:text-white"
-          onClick={() => {
-            if (!window.confirm('重置後將清除所有修改並還原範例資料，確定？')) return
+          onClick={async () => {
+            if (!(await confirmAsync('重置範例資料', '重置後將清除所有修改並還原範例資料，確定？', true))) return
             resetDemo()
             openList()
             toast.info('已還原範例資料')
@@ -123,7 +125,7 @@ function Sidebar() {
         )
       })}
       <div className="mt-auto border-t p-3 text-[10px] leading-relaxed text-muted-foreground">
-        原型版本 · 資料儲存在瀏覽器 localStorage
+        原型版本 · 資料僅存於您的瀏覽器
         <br />
         快捷鍵：<kbd className="rounded border px-1">Ctrl</kbd>+<kbd className="rounded border px-1">S</kbd> 儲存
       </div>

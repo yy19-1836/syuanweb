@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label'
 import { NativeSelect } from '@/components/ui/select'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { toast } from '@/components/ui/toaster'
+import { confirmAsync } from '@/components/ui/confirm'
 import { DOC_META, getTargetTypes } from '@/config/documentTypes'
 import { CUSTOMERS, USERS, VENDORS } from '@/data/mock'
 import { calcTotals, canTransfer, newBlankItem, TAX_RATE } from '@/lib/documentLogic'
@@ -155,8 +156,8 @@ function EditorInner({
     )
   }
 
-  const leave = () => {
-    if (formState.isDirty && !window.confirm('有尚未儲存的修改，確定離開？')) return
+  const leave = async () => {
+    if (formState.isDirty && !(await confirmAsync('離開單據', '有尚未儲存的修改，確定離開？'))) return
     openList()
   }
 
@@ -164,7 +165,8 @@ function EditorInner({
 
   return (
     <FormProvider {...form}>
-      <form onSubmit={save} className="flex h-full flex-col">
+      {/* 沙盒 iframe 會攔截原生 submit，故儲存一律走按鈕 onClick / Ctrl+S */}
+      <form onSubmit={(e) => e.preventDefault()} className="flex h-full flex-col">
         {/* ── 工具列 ── */}
         <div className="flex flex-wrap items-center gap-1 border-b bg-white px-3 py-1.5 shadow-sm">
           <Button type="button" variant="toolbar" size="sm" onClick={leave}>
@@ -174,7 +176,7 @@ function EditorInner({
           <Button type="button" variant="toolbar" size="sm" onClick={() => openNew(type)}>
             <FilePlus2 /> 新增
           </Button>
-          <Button type="submit" variant={editable ? 'default' : 'toolbar'} size="sm" disabled={!editable}>
+          <Button type="button" onClick={() => save()} variant={editable ? 'default' : 'toolbar'} size="sm" disabled={!editable}>
             <Save /> 儲存 <kbd className="ml-0.5 rounded bg-white/15 px-1 text-[10px]">Ctrl+S</kbd>
           </Button>
           {doc?.status === 'APPROVED' && !revising && (
@@ -230,8 +232,8 @@ function EditorInner({
               variant="toolbar"
               size="sm"
               className="ml-auto text-toward-red"
-              onClick={() => {
-                if (!window.confirm(`確定刪除 ${doc.documentNo}？`)) return
+              onClick={async () => {
+                if (!(await confirmAsync('刪除單據', `確定刪除 ${doc.documentNo}？`, true))) return
                 store.deleteDocument(doc.id)
                 toast.info('單據已刪除')
                 openList()
