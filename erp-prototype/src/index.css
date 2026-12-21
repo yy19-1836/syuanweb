@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────
+   拓緯 Toward Technologies 品牌色（取自 www.relay.com.tw 官網與 LOGO）
+   - Toward Blue   #0014FF  LOGO 主色（高彩藍）
+   - Toward Navy   #0B3386  官網主色（導覽 / 標題 / 主要按鈕）
+   - Toward Royal  #17469E  官網次要藍
+   - Toward Cyan   #48D6FA  官網強調色（亮點 / 進行中）
+   - Toward Red    #B41120  官網警示紅
+   - Ink           #151515  內文深色
+   ────────────────────────────────────────────────────────────── */
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.375rem;
+
+  --toward-blue: #0014ff;
+  --toward-navy: #0b3386;
+  --toward-royal: #17469e;
+  --toward-cyan: #48d6fa;
+  --toward-red: #b41120;
+  --toward-ink: #151515;
+  --toward-mist: #eef2fa;
+
+  --background: #f4f6fb;
+  --foreground: var(--toward-ink);
+  --card: #ffffff;
+  --card-foreground: var(--toward-ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--toward-ink);
+  --primary: var(--toward-navy);
+  --primary-foreground: #ffffff;
+  --secondary: var(--toward-mist);
+  --secondary-foreground: var(--toward-navy);
+  --muted: #f1f3f7;
+  --muted-foreground: #6b6b6b;
+  --accent: #e6f8fe;
+  --accent-foreground: var(--toward-navy);
+  --destructive: var(--toward-red);
+  --destructive-foreground: #ffffff;
+  --border: #dcdfe6;
+  --input: #cfd4de;
+  --ring: var(--toward-blue);
+}
+
+@theme inline {
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-toward-blue: var(--toward-blue);
+  --color-toward-navy: var(--toward-navy);
+  --color-toward-royal: var(--toward-royal);
+  --color-toward-cyan: var(--toward-cyan);
+  --color-toward-red: var(--toward-red);
+  --color-toward-ink: var(--toward-ink);
+  --color-toward-mist: var(--toward-mist);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 13px;
+  }
+  /* ERP 數字欄位使用等寬數字，方便對齊 */
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* 單身表格：輸入框融入儲存格，像傳統 ERP 格線 */
+.grid-input {
+  @apply h-7 w-full rounded-none border-0 bg-transparent px-1.5 text-[13px] shadow-none outline-none;
+}
+.grid-input:focus {
+  @apply bg-white ring-2 ring-toward-blue ring-inset;
+}
+.grid-input[type='number']::-webkit-inner-spin-button,
+.grid-input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.grid-input[type='number'] {
+  -moz-appearance: textfield;
+}
+.grid-input[aria-invalid='true'] {
+  background: color-mix(in srgb, var(--toward-red) 10%, transparent);
+  box-shadow: inset 0 0 0 1px var(--toward-red);
+}
+.grid-input:disabled {
+  @apply cursor-not-allowed text-muted-foreground;
+}
